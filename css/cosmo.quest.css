@@ -1,0 +1,391 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+button {
+  font-size: inherit;
+}
+
+
+/* General Styles */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #0a0a2a;
+  /* Deep blue */
+  color: #ffffff;
+  /* White text */
+  text-align: center;
+  padding: 20px;
+}
+
+/* Light Mode */
+.light-mode {
+  background-color: #C6E2FF;
+  color: black;
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: black;
+    text-transform: uppercase;
+    text-shadow: 0px 0px 10px rgba(255, 215, 0, 0.8);
+  }
+}
+
+/* Font Sizes */
+.font-size-small {
+  font-size: 0.8rem !important;
+}
+
+.font-size-medium {
+  font-size: 1rem !important;
+}
+
+.font-size-large {
+  font-size: 1.5rem !important;
+}
+
+
+/* Title Styling */
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  color: #FFD700;
+  /* Gold */
+  text-transform: uppercase;
+  text-shadow: 0px 0px 10px rgba(255, 215, 0, 0.8);
+}
+
+/* Story Textbox */
+.text-box {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.2);
+  max-width: 800px;
+  margin: auto;
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Character Name Styling */
+.character-name {
+  font-weight: 600;
+  color: #00eaff;
+  /* Cyan blue */
+  text-shadow: 0px 0px 8px rgba(0, 234, 255, 0.8);
+}
+
+/* Character Dialogue */
+.dialogue {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* Buttons */
+.button {
+  font-family: 'Orbitron', sans-serif;
+  background-color: #ff5722;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  margin-top: 20px;
+  transition: background 0.3s ease-in-out;
+}
+
+.button:hover {
+  background-color: #e64a19;
+  box-shadow: 0px 0px 10px rgba(255, 87, 34, 0.8);
+}
+
+
+/* YELLOW BACK BUTTON */
+.yellow-back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: #FFD700;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-family: 'Orbitron', sans-serif;
+  cursor: pointer;
+  border-radius: 10px;
+  color: black;
+  text-transform: uppercase;
+  transition: background 0.3s ease-in-out;
+}
+
+.yellow-back-button:hover {
+  background-color: #FFC200;
+}
+
+.yellow-back-button:active {
+  background-color: #FFA800;
+}
+
+@media (max-width: 600px) {
+  .yellow-back-button {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}
+
+
+/* PROFILE PAGE */
+.profile-section {
+  display: flex;
+  align-items: center;
+}
+
+.profile-card {
+  flex: 1;
+  text-align: center;
+}
+
+.profile-image {
+  width: 150px;
+  height: 150px;
+  background-color: gray;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-details {
+  flex: 2;
+  padding-left: 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* BEGIN BUTTON TO START GAME */
+.begin-button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  font-size: 20px;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: gold;
+  border: none;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background 0.3s ease-in-out;
+}
+
+.begin-button:hover {
+  background-color: #FFC200;
+}
+
+.begin-button:active {
+  background-color: #FFA800;
+}
+
+/* SETTINGS PAGE */
+/* Settings Page Container */
+.settings-container {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 800px;
+  margin: auto;
+  margin-top: 20px;
+  box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Sections */
+.settings-section {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* Toggle Switch Container */
+.toggle-switch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  /* Matches section background */
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.1);
+  transition: background 0.3s ease-in-out;
+}
+
+/* Radio Input (Bigger & Smooth) */
+.toggle-switch input {
+  transform: scale(1.4);
+  cursor: pointer;
+  accent-color: orange;
+}
+
+/* Toggle Button */
+#toggle-btn {
+  background: rgba(255, 165, 0, 0.7);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0px 4px 10px rgba(255, 165, 0, 0.3);
+}
+
+/* Active (ON) State */
+#toggle-btn.active {
+  background: rgba(255, 140, 0, 0.9);
+  box-shadow: 0px 0px 15px rgba(255, 140, 0, 0.5);
+}
+
+/* Subtle Click Animation */
+#toggle-btn:active {
+  transform: scale(0.95);
+}
+
+/* Font Size Options */
+.font-size-options {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  font-size: 18px;
+}
+
+.font-size-options span {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.font-size-options span:hover {
+  transform: scale(1.2);
+}
+
+
+/* GLOBAL LEADERBOARD */
+/* Leaderboard Container */
+.leaderboard-container {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 800px;
+  margin: auto;
+  margin-top: 20px;
+  box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Leaderboard Title */
+.leaderboard-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  color: #FFD700;
+  text-shadow: 0px 0px 10px rgba(255, 215, 0, 0.8);
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+/* Leaderboard Table */
+.leaderboard-entry {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: white;
+
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+tr {
+  border: 2px solid #FFD700;
+  padding: 0.5rem;
+}
+
+
+.rank {
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.score-box {
+  background: rgba(255, 255, 255, 0.3);
+  padding: 5px 15px;
+  border-radius: 5px;
+  text-align: center;
+  min-width: 80px;
+  font-weight: bold;
+}
+
+
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+/* Hide the checkbox input */
+.toggle input {
+  display: none;
+}
+
+/* Describe slider's look and position. */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: gray;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+/* Describe the white ball's location 
+      and appearance in the slider. */
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+/* Modify the slider's background color to 
+      green once the checkbox has been selected. */
+input:checked+.slider {
+  background-color: #FFD700;
+}
+
+/* When the checkbox is checked, shift the 
+      white ball towards the right within the slider. */
+input:checked+.slider:before {
+  transform: translateX(26px);
+}
+

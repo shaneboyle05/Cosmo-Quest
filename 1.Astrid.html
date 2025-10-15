@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<?php
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    header("Location: LoginPage.php"); // Redirect if not logged in
+    exit();
+}
+?>
+<?php include '../header.php'; ?>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmo Quest</title>
+    <link href="css/cosmo.quest.css" rel="stylesheet" type="text/css" />
+    <link href="css/LevelOne.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="./scripts/UserSettings.js"></script>
+</head>
+
+<body onload="applyUserSettings();">
+    
+    <h1>LEVEL 1: PLANET MARS - </h1>
+    <h1>HAUNTED GASFIELD</h1>
+    
+    <div class="audio-container">
+        <audio controls onclick="removeAudio()">
+            <source src="audios/landing.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="text-box">
+        <p>As you land on Mars, you find the planet's surface now plagued by toxic gas clouds and the collapse of ancient Martian structures. The celestial guardian of Mars, Ares, appears before you in the form of a gas-toxified figure.</p>
+    </div>
+
+    <div class="text-box">
+        <h3>Would you like to speak to Ares?</h3>
+        <button class="button" onclick="showPopUp()">Run Away</button>
+        <button class="button" onclick="talkToAres()">Talk to Ares</button>
+    </div>
+
+    <div id="conversation"></div> <!-- New div to hold the conversation -->
+
+<!-- Continue Button (placed outside of the text boxes) -->
+<div class="button-container">
+    <button id="continueBtn" class="button continue-button" onclick="showNextSection()" style="display: none;">Continue</button>
+</div>
+
+<!--Begin adventure button, hidden initially-->
+<div class="button-container">
+    <button id="beginAdventureBtn" class="button adventure-button" onclick="startAdventure()" style="display: none;">Begin Adventure</button>
+</div>
+
+
+
+
+<script>
+    function startAdventure() {
+        document.getElementById("beginAdventureBtn")
+        window.location.href = "2.Astrid.html"; 
+    }
+    function removeAudio() {
+        document.querySelector(".audio-container").remove(); // removes from page once clicked
+    }
+
+    function showPopUp() {
+        alert("You cannot run away! You must save Mars and the rest of the Cosmos!");
+    }
+
+    function talkToAres() {
+        document.querySelector("button:nth-of-type(2)").disabled = true;
+
+        const convo = document.getElementById("conversation");
+
+        const newBox = document.createElement("div");
+        newBox.classList.add("text-box");
+
+        const para = document.createElement("p");
+        newBox.appendChild(para);
+        convo.appendChild(newBox);
+
+        const text = "Ares: 'The cosmic force field is damaged, and Mars is suffering. The Martians once dabbled in forbidden magic, and in doing so, created an army of mummies to guard their most sacred treasures. These undead guardians now rise from the red sands. They will stop at nothing to prevent anyone from reaching the Heart of Mars.'";
+
+        let index = 0;
+        const continueBtn = document.getElementById("continueBtn");
+        continueBtn.style.display = "none"; // Hide button during typing
+
+        function typeWriter() {
+            if (index < text.length) {
+                para.innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 5);
+            } else {
+                continueBtn.style.display = "block"; // Show button after typing
+            }
+        }
+
+        typeWriter();
+    }
+
+    let continueClicks = 0;
+
+    function showNextSection() {
+        continueClicks++;
+
+        const existingTextBox = document.querySelector(".text-box:last-of-type p");
+        if (!existingTextBox) return;
+
+        let newText;
+        if (continueClicks === 1) {
+            newText = "Ares: 'To restore peace and balance to Mars, survive the poisonous gas clouds looming around Mars and survive any mummies that try to block your path to reach the Temple of Ares and use the heart of Mars to save my planet!'";
+        } else if (continueClicks === 2) {
+            newText = "Ares: 'The temple is surrounded in a deadly and poisonous gas cloud. You are going to need help making it through. Here, take my gas-mask.' * Ares gave you his cosmic gas mask for surviving the poisonous gas clouds on Mars *";
+        } else {
+            newText = "Ares: 'Good luck on your journey! Be careful out there and restore Mars to its natural glory!'";
+        }
+        
+    
+        const continueBtn = document.getElementById("continueBtn");
+        const beginAdventureBtn = document.getElementById("beginAdventureBtn")
+
+        continueBtn.style.display = "none"; // Hide during typing
+        existingTextBox.innerHTML = ''; // Clear text
+
+        let index = 0;
+
+        function typeWriter() {
+            if (index < newText.length) {
+                existingTextBox.innerHTML += newText.charAt(index);
+                index++;
+                setTimeout(typeWriter, 5);
+            } else {
+                if (continueClicks < 3) {
+                    continueBtn.style.display = "block"; // Show button again
+                } else {
+                    continueBtn.remove(); // Remove after last message
+                    beginAdventureBtn.style.display = "block";  // Show begin adventure button 
+                }
+            }
+        }
+
+        typeWriter();
+    }
+</script>
+  
+</body>
+</html>

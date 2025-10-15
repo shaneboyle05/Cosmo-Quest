@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<?php
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    header("Location: LoginPage.php"); // Redirect if not logged in
+    exit();
+}
+?>
+
+<?php include '../header.php'; ?>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmo Quest</title>
+    <link href="css/cosmo.quest.css" rel="stylesheet" type="text/css" />
+    <link href="css/LevelOne.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="./scripts/UserSettings.js"></script>
+    <script type="text/javascript" src="./scripts/buttonpage2.js"></script>
+
+  </head>
+  
+  <body onload="applyUserSettings();">
+    <div class="text-box">
+      <h2>You have finally made it. After a long journey across the rugged terrain of Mars you’ve reached the final destination. The fate of the planet rests in your hands. It’s time to save the planet, to prevent its collapse, and to harness the energy within the heart that could either destroy or save it. </h2>
+      <div class="button-container">
+        <button id="betray" class="button" style="margin-right: 4%;" onclick="betrayMars()">Abandon Mission</button>
+        <button id="save" class="button" style="margin-left: 4%;" onclick="saveMars()">Save Mars</button>
+      </div>
+
+    </div>
+  </body>
+  </html>

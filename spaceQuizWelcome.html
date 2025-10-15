@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmo Quest</title>
+    <link href="css/cosmo.quest.css" rel="stylesheet" type="text/css" />
+    <link href="css/quiz.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+    <div class="wrapper">
+        <header>
+            <h1>Welcome to The Space Quiz</h1>
+        </header>
+        <main>
+            <div class="left-column">
+                <h2 style="font-size:  5em;">Get Ready!</h2>
+            </div>
+            <div class="right-column">
+                <form class="quiz-form">
+                    <label>Your Name:
+                        <input type="text" id="playerName" name="player-name" required>
+                    </label>
+                    <label>Choose Difficulty:</label>
+                    <label>
+                        <input type="radio" id="easyMode" name="difficulty" value="12" required>
+                        Easy (12s Per Question)</label>
+                    <label>
+                        <input type="radio" id="mediumMode" name="difficulty" value="8" checked>
+                        Medium (8s Per Question)</label>
+                    <label>
+                        <input type="radio" id="hardMode" name="difficulty" value="4">
+                        Hard (4s Per Question)</label>
+                    <label>How Many Questions (max 10):
+                        <input type="number" id="qCount" name="question-count" min="5" max="10" required>
+                    </label>
+                    <button type="submit">Start Quiz</button>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            sessionStorage.clear();
+            
+            document.querySelector(".quiz-form").addEventListener("submit", function (event) {
+                event.preventDefault(); // Prevents default from submission
+
+                let playerName = document.getElementById("playerName").value;
+                let difficulty = document.querySelector("input[name='difficulty']:checked").value;
+                let qCount = document.getElementById("qCount").value;
+
+                sessionStorage.setItem("playerName", playerName);
+                sessionStorage.setItem("timeLimit", difficulty);
+                sessionStorage.setItem("qCount", qCount);
+
+                console.log(`Player Name: ${sessionStorage.getItem("playerName")}`);
+                console.log(`Time Limit: ${sessionStorage.getItem("timeLimit")}`);
+                console.log(`Question Count: ${sessionStorage.getItem("qCount")}`);
+
+                window.location.href = "spaceQuizQuiz.html";
+
+            });
+        });
+    </script>
+</body>
+
+</html>

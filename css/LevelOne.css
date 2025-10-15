@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0a0a2a; /* Deep blue */
+    color: #ffffff; /* White text */
+    text-align: center;
+    padding: 20px;
+}
+
+/* Title Styling */
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: #FFD700; /* Gold */
+    text-transform: uppercase;
+    text-shadow: 0px 0px 10px rgba(255, 215, 0, 0.8);
+}
+
+/* Story Textbox */
+.text-box {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.2);
+    max-width: 800px;
+    margin: auto;
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Character Name Styling */
+.character-name {
+    font-weight: 600;
+    color: #00eaff; /* Cyan blue */
+    text-shadow: 0px 0px 8px rgba(0, 234, 255, 0.8);
+}
+
+/* Character Dialogue */
+.dialogue {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+/* Buttons */
+.button {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    background-color: #ff5722; /* Orange */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-top: 20px;
+    transition: background 0.3s ease-in-out;
+}
+
+.button:hover {
+    background-color: #e64a19;
+    box-shadow: 0px 0px 10px rgba(255, 87, 34, 0.8);
+}
+
+.button-container {
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    margin-top: 20px;
+}
+
+.continue-button {
+    display: none; /* Hidden initially */
+}
+
+/* General audio container */
+.audio-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6); /* Dark semi-transparent background */
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); /* Neon glow */
+    backdrop-filter: blur(10px);
+    width: 300px;
+    border: 2px solid rgba(0, 255, 255, 0.7);
+    position: relative;
+    overflow: hidden;
+    margin: auto;
+    
+}
+
+/* Animated neon border */
+.audio-container::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, cyan, blue, purple);
+    z-index: -1;
+    filter: blur(10px);
+    animation: pulse 3s infinite alternate;
+}
+
+/* Pulsing animation */
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Style the actual audio element */
+audio {
+    width: 100%;
+    filter: drop-shadow(0 0 10px cyan);
+}
+
+/* Custom play button */
+.custom-play {
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, cyan, blue);
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 0 15px cyan;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.custom-play:hover {
+    box-shadow: 0 0 25px cyan;
+    transform: scale(1.1);
+}
+
+/* Add glowing effect on hover */
+audio::-webkit-media-controls-panel {
+    background: linear-gradient(90deg, rgb(89, 14, 130), rgb(0, 20, 50));
+    border-radius: 10px;
+}
+
+.valley-img {
+    display: block;           /* Treat the image as a block-level element */
+    max-width: 40%;          /* Ensure it scales based on its container's width */
+    height: auto;             /* Maintain the aspect ratio */
+    margin: 0 auto;           /* Center the image horizontally */
+    margin-top: 30px;
+}
+
+.button-container-play {
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    margin-top: -30px;
+    margin-bottom: -10px;
+    gap: 15px;
+}
+
+.kai-img {
+    display: block;
+    max-width: 35%;
+    margin-top: 8%;
+    margin-right: auto;
+    margin-left: 0;
+}
+
+.astrid-img {
+    display: block;
+    max-width: 35%;
+    margin-top: 8%;
+    margin-right: auto;
+    margin-left: 0;
+}
+
+.character-container {
+    display: flex;
+    grid-template-columns: auto 1fr; /* Image takes auto width, text takes remaining space */
+    align-items: center; /* Centers text-box vertically */
+}
+
+#mountSharp {
+    margin-right: 30px; /* Adjust for desired spacing */
+}
+
+.text-box-kai
+ {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.2);
+    max-width: 800px;
+    margin: auto;
+    margin-bottom: 65px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.text-box-astrid
+ {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.2);
+    max-width: 800px;
+    margin: auto;
+    margin-bottom: 110px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+.temple-image {
+    display: block;
+    max-width: 55%;
+    margin-top: 2%;
+    margin-left: auto;
+    margin-right: auto;
+    
+}

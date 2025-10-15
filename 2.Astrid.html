@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmo Quest</title>
+    <link href="css/cosmo.quest.css" rel="stylesheet" type="text/css" />
+    <link href="css/LevelOne.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="./scripts/UserSettings.js"></script>
+    <script type="text/javascript" src="./scripts/buttonpage2.js"></script>
+  </head>
+  
+  <body onload="applyUserSettings();">
+
+    <div class="text-box">
+      <h4> Your journey to the temple of Ares has now began. You are filled with determination and hope. You have began by walking through Olympus Valley. It's dark and eerie. You have a strong sense that you aren't alone... </h4>
+    </div>
+
+    <img src="images/valley.jpg" alt="Mars Valley Landscape" class="valley-img"> <!-- Landscape image of Olympus Valley-->
+    
+    <div class="text-box">
+      <h4>As you are making your way through the valley, you're caught by surprise. </h4>
+      <h2 class="melting-text-container">A mummy jumps out at you!</h2> 
+      <div class="audio-container">
+        <audio controls onclick="removeAudio()">
+            <source src="audios/mummy.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+      <h3>The mummy challenges you to a game of tic tac toe... </h3>
+      
+      <!--Play Tic Tac Toe button, hidden initially-->
+      <div class="button-container-play">
+        <button id="ticTacToeBtn" class="button" onclick="playGame()">Play</button>
+        <button id="useAbility" class="button" onclick="abilityAstrid()">Decline</button>
+      </div>
+      
+    </div>
+
+    
+
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmo Quest</title>
+    <link href="css/cosmo.quest.css" rel="stylesheet" type="text/css" />
+    <link href="css/LevelOne.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="./scripts/UserSettings.js"></script>
+    <script type="text/javascript" src="./scripts/buttonpage2.js"></script>
+
+  </head>
+  
+  <body onload="applyUserSettings();">
+    <div class="character-container">
+      <img src="images/Astrid.png" class="astrid-img">
+      <div class="text-box-astrid">
+        <p>Astrid used her special hoverboard, The Star Whisperer to zoom away from the Mummy and refuse its challenge. </p>
+        <p>It's now time to enter the temple.</p>
+        <p>Are you ready?</p>
+        <div class="button-container" type="text">
+            <input id="userInput" type="text" placeholder="Enter the word 'READY' to continue">
+            <button onclick="goToNextPage()">Go</button>
+        </div>
+
+        <script>
+          function goToNextPage() {
+            const input = document.getElementById('userInput').value.trim().toUpperCase();
+            if (input === "READY") {
+              window.location.href ="4.html";
+            } else {
+              alert("Please enter the word 'READY' to continue")
+            }
+          }
+        </script>
+    </div>
+    </div>
+      
+
+  </body>
+  </html>

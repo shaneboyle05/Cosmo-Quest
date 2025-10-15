@@ -1,0 +1,128 @@
+/* Reset default margin, padding, and set box-sizing to border-box for all elements */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Global Styling including 2 column layout begins here */
+body {
+    background-color: #0a0a2a; /* Deep blue */
+    color: #ffffff; /* White text */
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Wrapper div to constrain content width and provide spacing */
+.wrapper {
+    width: 80%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+/* Main container using flexbox for a two-column layout */
+main {
+    display: flex;
+}
+
+/* Left column styling: takes up 2 parts of space, centers text vertically and horizontally */
+.left-column {
+    flex: 2;
+    background-color:   #2d0f7794;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Right column styling: takes up 1 part of space */
+.right-column {
+    flex: 1;
+    background-color: #440ea2;
+    padding: 20px;
+    text-align: left;
+}
+/* Global Styling Ends Here*/
+
+/* Welcome Page form styling begins here.  */
+.quiz-form {
+    margin-top: 15px;
+}
+
+.quiz-form label {
+    display: block;
+    margin-top: 10px;
+}
+
+.quiz-form input[type="text"], .quiz-form input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+.quiz-form input[type="radio"] {
+    margin-right: 5px;
+}
+
+.quiz-form button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background-color: #aec22f;
+    color: #000000;
+    border: none;
+    cursor: pointer;
+}
+/* Form Styling Ends*/
+
+/* General button styling - applies to all buttons unless overidden*/
+button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000000;
+    background-color: #aec22f;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #714A30;
+}
+/* General button styling ends here*/
+
+/* Styles the presentation of answers question on the results page */
+#reviewContainer {
+    font-size: 100%;
+    text-align: left;
+    flex-direction: column;
+}
+
+#reviewContainer li {
+    margin-left: 15px;
+}
+/* Results styling ends */
+
+/* Responsive design: stack columns vertically on smaller screens */
+@media (max-width: 768px) {
+    .wrapper {
+        width: 100%;
+    }
+    
+    main {
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .left-column,
+    .right-column {
+        flex: 1;
+    }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmo Quest</title>
+    <link href="css/cosmo.quest.css" rel="stylesheet" type="text/css" />
+    <link href="css/LevelOne.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="./scripts/UserSettings.js"></script>
+
+  </head>
+  
+  <body onload="applyUserSettings();">
+    <div class="text-box">
+    <h2>You take a deep breath and step into the ancient temple. Shadows dance along the weathered walls, and the distant echo of dripping water fills the silence. Every step forward draws you deeper into the heart of the temple, nearing the heart of Mars.</h2>
+    </div>
+    <img src="images/templecosmo.jpg" alt="temple" class="temple-image">
+    <div class="text-box">
+    <h2>Nearing the end of the temple, you find yourself caught in a booby trap set by the ancient martian civilisation to protect the Heart of Mars!!</h2>
+    <h2>To escape the trap</h2>
+    
+    <div class="button-container" type="text">
+      <input id="userInput" type="text" placeholder="Enter the word 'RUN' to continue">
+      <button onclick="goToNextPage()">Go</button>
+    </div>
+    </div>
+
+    <script>
+      function goToNextPage() {
+        const input = document.getElementById('userInput').value.trim().toUpperCase();
+        if (input === "RUN") {
+          window.location.href ="4.2.html";
+        } else {
+          alert("Please enter the word 'RUN' to continue")
+        }
+      }
+    </script>
+
+  </body>
+  </html>
